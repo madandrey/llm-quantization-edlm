@@ -1,0 +1,23 @@
+[project]
+name = "llm-quantization-edlm"
+version = "0.1.0"
+description = "Custom Triton int4 quantization + inference kernels for Llama-3.2-1B"
+authors = [{ name = "EDLM Student" }]
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4.0",
+    "triton>=3.0.0",
+    "transformers>=4.45.0",
+    "datasets>=3.1.0",
+    "accelerate>=0.33.0",
+    "tqdm>=4.66.0",
+    "sentencepiece>=0.1.99",
+]
+
+[project.scripts]
+benchmark-matmul = "scripts.benchmark_matmul:main"
+
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
